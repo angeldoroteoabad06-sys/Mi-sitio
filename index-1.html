@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Servidores del Altar | Parroquia Inmaculada Concepción</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--verde:#A8E6CF;
+--verde-oscuro:#6CC4A1;
+--marfil:#FAF9F6;
+--dorado:#D4AF37;
+--gris:#333333;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--marfil);
+color:var(--gris);
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+z-index:1000;
+box-shadow:0 2px 15px rgba(0,0,0,.1);
+}
+
+.logo{
+font-size:1.2rem;
+font-weight:700;
+color:var(--dorado);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--gris);
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--dorado);
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('portada.jpg');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:15px;
+text-shadow:2px 2px 10px rgba(0,0,0,.4);
+}
+
+.hero h2{
+font-size:2rem;
+color:var(--verde);
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+margin-bottom:30px;
+}
+
+.btn{
+background:var(--dorado);
+padding:15px 35px;
+border-radius:40px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.4s;
+display:inline-block;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px var(--dorado);
+}
+
+section{
+padding:90px 10%;
+}
+
+.titulo{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:50px;
+color:var(--dorado);
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+color:var(--dorado);
+margin-bottom:15px;
+}
+
+.servicio{
+background:var(--verde);
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.galeria img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+transition:.4s;
+cursor:pointer;
+}
+
+.galeria img:hover{
+transform:scale(1.05);
+}
+
+details{
+background:white;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+summary{
+font-weight:600;
+cursor:pointer;
+color:var(--dorado);
+}
+
+.formulario{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:20px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button{
+background:var(--verde);
+border:none;
+padding:15px;
+width:100%;
+font-size:1rem;
+font-weight:600;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+box-shadow:0 0 20px var(--verde);
+}
+
+footer{
+background:var(--verde-oscuro);
+color:white;
+text-align:center;
+padding:30px;
+}
+
+footer p{
+margin:10px 0;
+}
+
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.hero h2{
+font-size:1.3rem;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">
+⛪ Parroquia Inmaculada Concepción
+</div>
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#quienes">¿Quiénes Somos?</a></li>
+<li><a href="#servidores">Servidores</a></li>
+<li><a href="#formacion">Formación</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#reconocimientos">Reconocimientos</a></li>
+<li><a href="#reglamento">Reglamento</a></li>
+<li><a href="#buzon">Buzón</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>SERVIDORES DEL ALTAR</h1>
+
+<h2>Parroquia Inmaculada Concepción</h2>
+
+<p>
+"Dejad que los niños vengan a mí, y no se lo impidáis,
+porque de los que son como ellos es el Reino de los Cielos."
+<br><strong>Mateo 19,14</strong>
+</p>
+
+<a href="#quienes" class="btn">
+Explorar Sitio
+</a>
+
+</div>
+
+</section>
+
+<section id="quienes">
+
+<h2 class="titulo">⛪ ¿Quiénes Somos?</h2>
+
+<div class="fade">
+
+<details>
+
+<summary>📖 Historia del Grupo de Monaguillos</summary>
+
+<p>
+El Grupo de Monaguillos de la Parroquia Inmaculada Concepción nació el 30 de octubre de 2025, 
+bajo la coordinación de Fernando Ángeles, 
+con la misión de formar jóvenes comprometidos con el servicio a Dios y a su Iglesia.
+</p>
+
+<p>
+Los primeros integrantes fueron:
+<p>
+ Angélica, Majo, Mauricio, Lalo, 
+ Brenda, Sofía,Angel y Ana Sofia<div class=""></div>
+ <p>
+Quienes respondieron con alegría al llamado de servir en el altar.
+</p>
+</strong>
+</p>
+
+Con el paso de los meses, el grupo fue creciendo 
+tanto en número como en espíritu. 
+<p>
+
+El 11 de enero de 2026 se incorporaron nuevos integrantes: 
+Blanquita, Nati, Citlali, 
+Ana Sofía, Angelito, Gael y Edgar.
+</p>
+
+<p>
+Hoy, el Grupo de Monaguillos de la Parroquia Inmaculada Concepción 
+continúa creciendo y fortaleciendo 
+su vocación de servicio.
+</p>
+
+<p>
+<strong>
+
+    "Servir al Señor con alegría es nuestra misión; caminar con Él es nuestra bendición."
+</strong>
+</p>
+
+</details>
+
+<details>
+
+<summary>✨ Misión</summary>
+
+<p>
+Formar monaguillos y monaguillas comprometidos con Jesucristo, 
+fortaleciendo su fe mediante la oración, la formación litúrgica y el servicio al altar, 
+para que sean testigos del Evangelio dentro y fuera de la comunidad parroquial.
+</p>
+
+</details>
+
+<details>
+
+<summary>❤️ Valores</summary>
+
+<p><strong>Fe:</strong> Confiar plenamente en Dios y vivir conforme al Evangelio.</p>
+
+<p><strong>Servicio:</strong> Entregar con alegría nuestro tiempo y capacidades al servicio del altar.</p>
+
+<p><strong>Responsabilidad:</strong> Cumplir con puntualidad y compromiso cada tarea asignada.</p>
+
+<p><strong>Respeto:</strong> Mostrar reverencia hacia Dios, la Iglesia y nuestros compañeros.</p>
+
+<p><strong>Amistad:</strong> Fomentar la fraternidad y la unión dentro del grupo.</p>
+
+<p><strong>Compromiso:</strong> Perseverar con entusiasmo en nuestra vocación de servicio.</p>
+
+</details>
+
+</div>
+
+</section>
+
+<section class="servicio" id="servidores">
+
+<h2 class="titulo">👦👧 Servidores del Altar</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Fotografía Grupal</h3>
+<p>Agregar fotografía oficial del equipo.</p>
+</div>
+
+<div class="card">
+<h3>Monaguillos y Monaguillas</h3>
+<p>Presentación del equipo parroquial.</p>
+</div>
+
+<div class="card">
+<h3>Galería Destacada</h3>
+<p>Momentos especiales del servicio litúrgico.</p>
+</div>
+
+</div>
+
+
+
+<section id="galeria">
+
+<h2 class="titulo">📸 Galería</h2>
+
+<div class="galeria">
+
+
+</div>
+
+</section>
+<section id="formacion">
+
+<h2 class="titulo">📚 Formación Litúrgica</h2>
+
+<details>
+
+<summary>⛪ Partes de la Santa Misa</summary>
+
+<h4>Ritos Iniciales</h4>
+
+<p>
+Es el momento en que la comunidad se reúne para comenzar la celebración. Incluye la procesión de entrada, el saludo del sacerdote, el acto penitencial, el Gloria (cuando corresponde) y la oración colecta. Su finalidad es preparar a los fieles para escuchar la Palabra de Dios y celebrar dignamente la Eucaristía.
+</p>
+
+<h4>Liturgia de la Palabra</h4>
+
+<p>
+En esta parte Dios habla a su pueblo mediante las lecturas bíblicas. Se proclaman las lecturas, el salmo responsorial, el Evangelio y la homilía. También se realiza la profesión de fe y la oración de los fieles. Su objetivo es alimentar nuestra fe mediante la escucha de la Palabra de Dios.
+</p>
+
+<h4>Liturgia Eucarística</h4>
+
+<p>
+Es el centro y momento más importante de toda la Misa. Se presentan el pan y el vino, se realiza la plegaria eucarística y ocurre la consagración, donde por el poder del Espíritu Santo el pan y el vino se convierten en el Cuerpo y la Sangre de Cristo. Posteriormente los fieles reciben la Sagrada Comunión.
+</p>
+
+<h4>Rito de Conclusión</h4>
+
+<p>
+Después de la comunión se realiza la oración final, la bendición y el envío. Con este rito los fieles son enviados a vivir y compartir el Evangelio en su vida diaria.
+</p>
+
+</details>
+
+<details>
+
+<summary>🏆 Objetos Litúrgicos</summary>
+
+<h4>Cáliz</h4>
+
+<p>
+Es el recipiente sagrado donde se coloca el vino que será consagrado y convertido en la Sangre de Cristo durante la Eucaristía. Representa la entrega total de Jesús por la salvación del mundo.
+</p>
+
+<h4>Patena</h4>
+
+<p>
+Es un pequeño plato utilizado para colocar el pan que será consagrado. Simboliza la ofrenda presentada a Dios y el alimento espiritual que Cristo ofrece a los fieles.
+</p>
+
+<h4>Copón</h4>
+
+<p>
+Es un recipiente con tapa donde se guardan las hostias consagradas. Se utiliza para distribuir la comunión y para conservar el Santísimo Sacramento en el Sagrario.
+</p>
+
+<h4>Vinajeras</h4>
+
+<p>
+Son recipientes que contienen el agua y el vino utilizados durante la preparación de las ofrendas. Representan la unión de la humanidad con la divinidad de Cristo.
+</p>
+
+<h4>Incensario</h4>
+
+<p>
+También llamado turíbulo, es el recipiente donde se quema el incienso. El humo simboliza las oraciones que ascienden hacia Dios y expresa honor, respeto y adoración.
+</p>
+
+</details>
+
+<details>
+
+<summary>🎨 Colores Litúrgicos</summary>
+
+<h4>Verde</h4>
+
+<p>
+Representa la esperanza y la vida cristiana. Se utiliza durante el Tiempo Ordinario para recordar el crecimiento espiritual de los creyentes.
+</p>
+
+<h4>Blanco</h4>
+
+<p>
+Simboliza la pureza, la alegría, la gloria y la resurrección. Se utiliza en las celebraciones del Señor, de la Virgen María y de los santos no mártires.
+</p>
+
+<h4>Rojo</h4>
+
+<p>
+Representa el amor, la sangre derramada por Cristo y el fuego del Espíritu Santo. Se utiliza en Pentecostés, Domingo de Ramos, Viernes Santo y fiestas de mártires.
+</p>
+
+<h4>Morado</h4>
+
+<p>
+Simboliza la penitencia, la preparación y la conversión. Se utiliza durante el Adviento y la Cuaresma como signo de reflexión espiritual.
+</p>
+
+<h4>Rosa</h4>
+
+<p>
+Representa la alegría dentro de los tiempos penitenciales. Se utiliza únicamente en el tercer domingo de Adviento y el cuarto domingo de Cuaresma.
+</p>
+
+</details>
+
+<details>
+
+<summary>🙏 Oración para la Preparación a la Eucaristía</summary>
+
+<p>
+Dios todo poderoso y eterno, he aquí que llego al Sacramento de tu unigénito Hijo, nuestro Señor Jesucristo, como enfermo al médico de la vida, como manchado a la fuente de la misericordia, como ciego a la luz de la eterna claridad, como pobre y necesitado, al Señor del cielo y de la tierra, como desvalido al Rey de la Gloria.
+</p>
+
+<p>
+Ruego Padre, a tu infinita bondad y misericordia que tengas a bien sanar mi enfermedad, limpiar mis manchas, alumbrar mi ceguera, enriquecer mi pobreza, vestir mi desnudez, para que así yo pueda recibir el Pan de los Ángeles con reverencia, humildad, pureza y fe.
+</p>
+
+<p>
+Amén.
+</p>
+
+</details>
+
+<details>
+
+<summary>🙏 Oración de Acción de Gracias después de la Eucaristía</summary>
+
+<p>
+Gracias te doy Señor Dios, Padre todopoderoso, porque a pesar de mi indignidad y solo por tu misericordia has querido admitirme a la participación del sacratísimo Cuerpo de tu Hijo unigénito, nuestro Señor Jesucristo.
+</p>
+
+<p>
+Te suplico Padre clementísimo que esta sagrada comunión no sea para mi alma ocasión de castigo, sino intercesión saludable para el perdón y aumento de todas las virtudes.
+</p>
+
+<p>
+Por Jesucristo nuestro Señor.
+Amén.
+</p>
+
+</details>
+
+</section>
+<section id="reconocimientos">
+
+<h2 class="titulo">🏆 Reconocimientos</h2>
+
+<details>
+
+<summary>🎂 Cumpleaños del Mes</summary>
+
+<p>
+En este espacio se felicita a los monaguillos y monaguillas que celebran un año más de vida, agradeciendo a Dios por sus dones y bendiciones.
+</p>
+
+<p>
+🎉 ¡Muchas felicidades a los cumpleañeros del mes!
+</p>
+
+</details>
+
+<details>
+
+<summary>⭐ Participaciones Especiales</summary>
+
+<p>
+Reconocimiento para quienes colaboran en celebraciones importantes como fiestas patronales, procesiones, vigilias, retiros y eventos especiales de la comunidad parroquial.
+</p>
+
+</details>
+
+<details>
+
+<summary>🥇 Aniversarios de Servicio</summary>
+
+<p>
+Espacio dedicado a reconocer la fidelidad, entrega y compromiso de quienes cumplen años sirviendo en el altar del Señor.
+</p>
+
+<p>
+Servir a Cristo es un privilegio y una bendición.
+</p>
+
+</details>
+
+</section>
+
+<section id="reglamento">
+
+<h2 class="titulo">📜 Reglamento</h2>
+
+<details>
+
+<summary>1. Puntualidad</summary>
+
+<p>
+Todo monaguillo deberá presentarse al menos 20 minutos antes de la celebración para prepararse espiritualmente, organizar los objetos litúrgicos y recibir las indicaciones necesarias para el servicio.
+</p>
+
+</details>
+
+<details>
+
+<summary>2. Respeto dentro del templo</summary>
+
+<p>
+La iglesia es la casa de Dios. Por ello, todos los monaguillos deberán mantener una actitud de silencio, respeto y reverencia, evitando juegos, gritos o conversaciones innecesarias dentro del templo.
+</p>
+
+</details>
+
+<details>
+
+<summary>3. Presentación personal</summary>
+
+<p>
+Los monaguillos deberán presentarse con buena higiene personal, cabello arreglado, uñas limpias y una apariencia digna que refleje el respeto hacia el ministerio que desempeñan.
+</p>
+
+</details>
+
+<details>
+
+<summary>4. Uso adecuado de la sotana y el roquete</summary>
+
+<p>
+La sotana y el roquete deberán utilizarse limpios, completos y correctamente colocados. Estas vestiduras representan el servicio al altar y deben tratarse con respeto y cuidado.
+</p>
+
+</details>
+
+<details>
+
+<summary>5. Comportamiento durante la celebración</summary>
+
+<p>
+Durante la Santa Misa los monaguillos deberán permanecer atentos, participar activamente, seguir las indicaciones del sacerdote y realizar sus funciones con orden, respeto y devoción.
+</p>
+
+</details>
+
+<details>
+
+<summary>6. Participación en ensayos y reuniones</summary>
+
+<p>
+Se espera la asistencia constante a ensayos, reuniones y actividades formativas, ya que son parte fundamental de la preparación para servir mejor en las celebraciones litúrgicas.
+</p>
+
+</details>
+
+<details>
+
+<summary>7. Cuidado de los objetos litúrgicos</summary>
+
+<p>
+Todos los objetos utilizados en la liturgia deben manipularse con respeto, atención y responsabilidad, procurando conservarlos en buen estado y siguiendo las indicaciones recibidas.
+</p>
+
+</details>
+
+<details>
+
+<summary>8. Testimonio cristiano</summary>
+
+<p>
+El monaguillo debe procurar dar buen ejemplo dentro y fuera de la iglesia mediante una conducta acorde con los valores cristianos, reflejando el amor de Cristo en sus palabras y acciones.
+</p>
+
+</details>
+
+</section>
+<section id="buzon">
+
+<h2 class="titulo">📬 Buzón de Sugerencias</h2>
+
+<details class="acordeon">
+
+  <summary class="boton-buzon">
+    📬 Buzón Anónimo
+  </summary>
+
+  <div class="formulario">
+
+    <p style="margin-bottom:20px;">
+      Tu opinión nos ayuda a crecer como comunidad y a servir mejor a Dios.
+    </p>
+
+    <iframe 
+      src="https://docs.google.com/forms/d/e/1FAIpQLScBOMBm4_2n5HCLQt0Q2Jen9W7kCgjr46YNgfm1Rww8_WL3zQ/viewform?embedded=true"
+      width="100%"
+      height="900"
+      frameborder="0">
+      Cargando…
+    </iframe>
+
+  </div>
+
+</details>
+
+</section>
+
+<footer>
+
+<h3>Parroquia Inmaculada Concepción</h3>
+
+<p>Servidores del Altar</p>
+
+<p>✨ "Servid al Señor con alegría." – Salmo 100,2 ✨</p>
+
+<p id="year"></p>
+
+</footer>
+
+<script>
+
+document.getElementById("year").innerHTML =
+"© " + new Date().getFullYear();
+
+const elementos=document.querySelectorAll('.fade');
+
+window.addEventListener('scroll',()=>{
+
+elementos.forEach(el=>{
+
+const top=el.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+el.classList.add('show');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
